@@ -24,8 +24,8 @@ cat <<'HEAD'
 [hidden]{display:none!important}
 html,body{overscroll-behavior:none; -webkit-touch-callout:none}
 body{
-  padding-top:max(10px,env(safe-area-inset-top,0px))!important;
-  padding-bottom:max(10px,env(safe-area-inset-bottom,0px))!important;
+  padding-top:max(4px,env(safe-area-inset-top,0px))!important;
+  padding-bottom:max(4px,env(safe-area-inset-bottom,0px))!important;
 }
 </style>
 </head>

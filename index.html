@@ -17,8 +17,8 @@
 [hidden]{display:none!important}
 html,body{overscroll-behavior:none; -webkit-touch-callout:none}
 body{
-  padding-top:max(10px,env(safe-area-inset-top,0px))!important;
-  padding-bottom:max(10px,env(safe-area-inset-bottom,0px))!important;
+  padding-top:max(4px,env(safe-area-inset-top,0px))!important;
+  padding-bottom:max(4px,env(safe-area-inset-bottom,0px))!important;
 }
 </style>
 </head>
@@ -164,6 +164,7 @@ canvas{display:block; background:#9ad6ff}
 .status{margin-top:8px !important; font-size:12.5px !important}
 .hint{margin:0; font-size:12.5px; color:var(--muted); text-align:center}
 @media (max-height:600px){.hint{display:none} body{padding-block:6px}}
+@media (pointer:coarse){.hint{display:none} body{padding-block:4px; gap:0}}
 @media (prefers-reduced-motion: reduce){.btn{transition:none}}
 </style>
 
@@ -378,8 +379,18 @@ function setMuteIcon(){
 }
 
 /* ---------- sizing ---------- */
+/* Spielfeldhöhe passt sich dem Bildschirm an: mindestens 5:8, auf hohen Handys bis 400×920, damit oben und unten kein Rand bleibt. */
+var H_MIN=640, H_MAX=920;
 function resize(){
   var r=wrap.getBoundingClientRect();
+  if(r.width>0 && r.height>0){
+    var want=clamp(Math.round(W*r.height/r.width),H_MIN,H_MAX);
+    if(want!==H){
+      H=want;
+      initStars();
+      if(G.state==='start' && plats.length) init();
+    }
+  }
   var s=Math.max(0.1,Math.min(r.width/W, r.height/H));
   var cw=Math.floor(W*s), ch=Math.floor(H*s);
   stage.style.width=cw+'px'; stage.style.height=ch+'px';

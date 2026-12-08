@@ -1,5 +1,5 @@
 /* Himmelhüpfer – Service Worker: App-Hülle offline, Updates im Hintergrund */
-const CACHE='himmelhuepfer-20261116-211534';
+const CACHE='himmelhuepfer-20261208-103441';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
